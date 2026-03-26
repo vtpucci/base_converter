@@ -1,18 +1,13 @@
-#Valida se a base escolhida é suportada
-def validar_base(base):
-    bases_validas = [2, 5, 8, 10, 16]
-    return base in bases_validas
+# ============================================
+# CONVERSOR DE BASES NUMÉRICAS
+# Suporta: 2, 5, 8, 10, 16
+# ============================================
 
-# Valida se o número inputado é válido para a base escolhida
-def validar_numero(numero, base):
-    caracteres_validos = "0123456789ABCDEF"
 
-    for c in numero.upper():
-        if c not in caracteres_validos[:base]:
-            return False
-    return True
-
-# Converte caractere para valor numérico
+# -------------------------------
+# Converte caractere → valor numérico
+# Ex: 'A' → 10
+# -------------------------------
 def char_para_valor(c):
     if '0' <= c <= '9':
         return ord(c) - ord('0')
@@ -20,7 +15,10 @@ def char_para_valor(c):
         return ord(c.upper()) - ord('A') + 10
 
 
-# Converte valor numérico para caractere
+# -------------------------------
+# Converte valor numérico → caractere
+# Ex: 10 → 'A'
+# -------------------------------
 def valor_para_char(v):
     if v < 10:
         return str(v)
@@ -28,11 +26,14 @@ def valor_para_char(v):
         return chr(v - 10 + ord('A'))
 
 
-# Converte qualquer base para decimal
+# -------------------------------
+# Converte de qualquer base para decimal
+# -------------------------------
 def base_para_decimal(numero, base):
     decimal = 0
     potencia = 0
 
+    # percorre da direita para esquerda
     for digito in reversed(numero):
         valor = char_para_valor(digito)
         decimal += valor * (base ** potencia)
@@ -41,7 +42,9 @@ def base_para_decimal(numero, base):
     return decimal
 
 
-# Converte decimal para qualquer base
+# -------------------------------
+# Converte de decimal para qualquer base
+# -------------------------------
 def decimal_para_base(numero, base):
     if numero == 0:
         return "0"
@@ -56,23 +59,39 @@ def decimal_para_base(numero, base):
     return resultado
 
 
+# -------------------------------
 # Função principal de conversão
+# -------------------------------
 def converter(numero, base_origem, base_destino):
-
     decimal = base_para_decimal(numero, base_origem)
-
-    resultado = decimal_para_base(decimal, base_destino)
-
-    return resultado
+    return decimal_para_base(decimal, base_destino)
 
 
-# Menu principal
-def main():
-    print("Conversor de Bases Numéricas")
-    print("Bases suportadas: 2, 5, 8, 10, 16")
+# -------------------------------
+# Valida se a base é permitida
+# -------------------------------
+def validar_base(base):
+    return base in [2, 5, 8, 10, 16]
 
-    # Escolher base de origem primeiro
-    def ler_base(mensagem):
+
+# -------------------------------
+# Valida se o número é válido para a base
+# -------------------------------
+def validar_numero(numero, base):
+    caracteres_validos = "0123456789ABCDEF"
+    numero = numero.upper()
+
+    for c in numero:
+        if c not in caracteres_validos[:base]:
+            return False
+
+    return True
+
+
+# -------------------------------
+# Lê base válida (repete até acertar)
+# -------------------------------
+def ler_base(mensagem):
     while True:
         try:
             base = int(input(mensagem))
@@ -80,32 +99,57 @@ def main():
             if validar_base(base):
                 return base
             else:
-                print("❌ Base inválida! Use apenas 2, 5, 8, 10 ou 16.")
+                print("Base inválida! Use apenas 2, 5, 8, 10 ou 16.")
 
         except:
-            print("❌ Digite um número inteiro.")
-
-    # Pedir o número
-    numero = input(f"Digite o número na base {base_origem}: ")
-
-    if not validar_numero(numero, base_origem):
-        print("Erro: Número inválido para essa base.")
-        return
-
-    # Base de destino
-    try:
-        base_destino = int(input("Base de destino: "))
-    except:
-        print("Erro: Digite um número inteiro.")
-        return
-
-    if not validar_base(base_destino):
-        print("Erro: Base inválida!")
-        return
-
-    resultado = converter(numero, base_origem, base_destino)
-
-    print("Resultado:", resultado)
+            print("Digite um número inteiro.")
 
 
+# -------------------------------
+# Lê número válido (repete até acertar)
+# -------------------------------
+def ler_numero(base):
+    while True:
+        numero = input(f"Digite o número na base {base}: ")
+
+        if validar_numero(numero, base):
+            return numero
+        else:
+            print("Número inválido para essa base. Tente novamente.")
+
+
+# -------------------------------
+# Programa principal
+# -------------------------------
+def main():
+    print("===================================")
+    print("  CONVERSOR DE BASES NUMÉRICAS")
+    print("===================================")
+    print("Bases suportadas: 2, 5, 8, 10, 16\n")
+
+    while True:
+        # 1. Escolher base de origem
+        base_origem = ler_base("Base de origem: ")
+
+        # 2. Digitar número
+        numero = ler_numero(base_origem)
+
+        # 3. Escolher base de destino
+        base_destino = ler_base("Base de destino: ")
+
+        # 4. Converter
+        resultado = converter(numero, base_origem, base_destino)
+
+        # 5. Mostrar resultado
+        print(f"\n Resultado: {resultado}\n")
+
+        # 6. Perguntar se deseja continuar
+        continuar = input("Deseja fazer outra conversão? (s/n): ").lower()
+
+        if continuar != 's':
+            print("\nEncerrando o programa...")
+            break
+
+
+# Executa o programa
 main()
