@@ -3,6 +3,11 @@
 # Suporta: 2, 5, 8, 10, 16
 # ============================================
 
+# -------------------------------
+# Biliotecas
+# -------------------------------
+
+import os # para limpar a tela
 
 # -------------------------------
 # Converte caractere → valor numérico
@@ -121,6 +126,10 @@ def ler_numero(base):
 # -------------------------------
 # Programa principal
 # -------------------------------
+
+# Limpar a tela entes de rodar
+os.system('cls')
+
 def main():
     print("===================================")
     print("  CONVERSOR DE BASES NUMÉRICAS")
@@ -146,6 +155,11 @@ def main():
         # 6. Perguntar se deseja continuar
         continuar = input("Deseja fazer outra conversão? (s/n): ").lower()
 
+        # Limpar a tela para a próxima conversão
+        if continuar == 's':
+            os.system('cls ')
+        
+        # Encerrar
         if continuar != 's':
             print("\nEncerrando o programa...")
             break
